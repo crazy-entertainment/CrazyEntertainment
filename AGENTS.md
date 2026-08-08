@@ -5,7 +5,7 @@ Project contract. Shared workflow inherited from Creations-level `../AGENTS.md`.
 ## What this is
 Public **company/landing** site for **Crazy Entertainment** (Swiss software studio of the owner) — company voice "we", NOT a personal CV. Hero → Selected work (15 project cards) → about + stats → contact → footer, plus `privacy.html` + Swiss `impressum.html`. Small static site — stay surgical.
 
-- **Live:** https://crazyentertainment.ch (the github.io subpath 301-redirects here). **Repo:** `crazy-entertainment/CrazyEntertainment` (**public**), `main`. **Host:** GitHub Pages (Source = `main` / root).
+- **Live:** https://crazyentertainment.ch (the github.io subpath 301-redirects here; so does the second domain **`crazysoftware.ch`**, via Cloudflare — see `docs/CONTEXT.md → Deploy / DNS`, and do NOT "clean up" its `192.0.2.1` record). **Repo:** `crazy-entertainment/CrazyEntertainment` (**public**), `main`. **Host:** GitHub Pages (Source = `main` / root).
 
 ## ⚠ Hard rules (this repo — override inherited/global defaults)
 - **NO `Co-Authored-By: Claude` trailer on commits.** Founder's explicit request (public repo) — this **overrides the global default that adds the trailer**. Plain commit messages.
