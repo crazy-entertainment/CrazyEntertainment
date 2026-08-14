@@ -7,7 +7,7 @@
   <meta name="description" content="Crazy Entertainment is an independent software studio in Switzerland. We design and build software products end to end — browser extensions, desktop and mobile apps, games, and developer tools." />
   <meta name="author" content="Crazy Entertainment" />
   <meta property="og:title" content="Crazy Entertainment — Independent Software Studio" />
-  <meta property="og:description" content="An independent software studio in Switzerland. We design and build software products end to end — fifteen and counting." />
+  <meta property="og:description" content="An independent software studio in Switzerland. We design and build software products end to end — eighteen and counting." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#08080a" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -44,7 +44,7 @@
         <a href="mailto:contact@crazyentertainment.ch" class="btn btn-ghost">Get in touch</a>
       </div>
       <div class="hero-meta reveal">
-        <div><span class="k">Products</span><span class="v">15 &amp; counting</span></div>
+        <div><span class="k">Products</span><span class="v">18 &amp; counting</span></div>
         <div><span class="k">Platforms</span><span class="v">Web · Desktop · Mobile</span></div>
         <div><span class="k">Based in</span><span class="v">Switzerland</span></div>
         <div><span class="k">Working</span><span class="v">Independently</span></div>
@@ -60,26 +60,19 @@
       <div class="work-grid">
 
         <article class="card reveal">
-          <div class="card-visual" data-mark="YT" aria-hidden="true"><span>Project 01</span></div>
-          <div class="card-top"><span class="card-cat">Browser extension</span><span class="badge live">Live</span></div>
-          <h3>Crazy Enhancer for YouTube</h3>
-          <p class="tagline">A sharp, no-bloat YouTube companion.</p>
-          <p>An MV3 extension with a tight set of power-user tools: playback speed that persists and overrides YouTube's reset-to-1×, one-click transcript copy, automatic normal-speed on music. Zero dependencies, zero tracking — live on the Firefox Add-ons store, with a Chrome port verified on real Chromium.</p>
-          <div class="chips"><span class="chip">JavaScript</span><span class="chip">WebExtensions MV3</span><span class="chip">Firefox</span><span class="chip">Chrome</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="DK" aria-hidden="true"><span>Project 02</span></div>
-          <div class="card-top"><span class="card-cat">Web app · Game</span><span class="badge dev">In dev</span></div>
-          <h3>Dorfkönig</h3>
-          <p class="tagline">A GeoGuessr-style game, one Swiss village at a time.</p>
-          <p>A hyper-local geo-game built from real photos of each place — including the footpaths only locals know. Drop pins on a swisstopo map, climb leaderboards that nest from village to all of Switzerland, and earn the verified-local crown. Server-side anti-cheat by design; five languages including Romansh.</p>
-          <div class="chips"><span class="chip">Next.js</span><span class="chip">React 19</span><span class="chip">Supabase</span><span class="chip">MapLibre</span><span class="chip">TypeScript</span></div>
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/coachlexy.webp" alt="" width="1200" height="675" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Mobile · Fitness &amp; AI</span><span class="badge dev">In dev</span></div>
+          <h3>CoachLexy</h3>
+          <p class="tagline">A fitness coach that turns conversation into progress.</p>
+          <p>CoachLexy makes food, workout and progress tracking feel like a conversation. Users can type, speak or send images; Lexy asks what matters, records the answer in an auditable event ledger, remembers confirmed history and gives the next practical action. Model-driven actions pass through validated tools, keeping the coach expressive and the data controlled.</p>
+          <div class="chips"><span class="chip">Expo</span><span class="chip">React Native</span><span class="chip">TypeScript</span><span class="chip">SQLite</span></div>
         </article>
 
         <article class="card reveal">
           <div class="card-visual has-thumbnail" aria-hidden="true">
-            <img class="project-thumbnail" src="assets/projects/tableverse.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+            <img class="project-thumbnail" src="assets/projects/tableverse.webp" alt="" width="1200" height="675" decoding="async" />
           </div>
           <div class="card-top"><span class="card-cat">Web app · Game</span><span class="badge proto">Prototype</span></div>
           <h3>Tableverse</h3>
@@ -89,75 +82,14 @@
         </article>
 
         <article class="card reveal">
-          <div class="card-visual" data-mark="SL" aria-hidden="true"><span>Project 04</span></div>
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/syb-l.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
           <div class="card-top"><span class="card-cat">Desktop &amp; mobile</span><span class="badge beta">Beta</span></div>
           <h3>Syb-L</h3>
           <p class="tagline">A calm, server-less P2P app to talk and play.</p>
           <p>Private voice, video, screen-share and file transfer with no rented servers and no one able to interrupt unless invited. Built on the Jami core (libjami) for P2P, end-to-end-encrypted media, wrapped in a deliberately quiet Flutter UX — over a three-headed native bridge across Android, Windows and iOS.</p>
           <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">C++ / libjami</span><span class="chip">P2P · E2E</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="AD" aria-hidden="true"><span>Project 05</span></div>
-          <div class="card-top"><span class="card-cat">Desktop · Systems</span><span class="badge dev">In dev</span></div>
-          <h3>Apollo Dual-Screen</h3>
-          <p class="tagline">Two remote desktops, one window, one seamless cursor.</p>
-          <p>Turns a single Moonlight client into a seamless multi-monitor remote workspace — two host displays streamed side by side with a cursor that crosses the seam like real hardware. A custom parent coordinator spawns two streaming sessions and composites them with Win32 SetParent, with zero edits to the protocol library.</p>
-          <div class="chips"><span class="chip">C++</span><span class="chip">Qt 6</span><span class="chip">Win32 API</span><span class="chip">FFmpeg</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="AX" aria-hidden="true"><span>Project 06</span></div>
-          <div class="card-top"><span class="card-cat">Cross-platform app</span><span class="badge beta">Beta</span></div>
-          <h3>Axiom Calculator Platform</h3>
-          <p class="tagline">A faithful TI-30X Pro scientific calculator, everywhere.</p>
-          <p>An offline calculator platform whose flagship recreates a TI-30X Pro MultiView down to the MathPrint 2D entry — one shared engine running on web, installable PWA, Tauri desktop and native Android. A real tokenizer-to-parser-to-formatter engine pinned by 336 guidebook-derived golden tests. Zero network, zero dependencies.</p>
-          <div class="chips"><span class="chip">Vanilla JS</span><span class="chip">Tauri</span><span class="chip">PWA</span><span class="chip">Android</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="TM" aria-hidden="true"><span>Project 07</span></div>
-          <div class="card-top"><span class="card-cat">Desktop · Dev tool</span><span class="badge beta">Beta</span></div>
-          <h3>Token Measurer</h3>
-          <p class="tagline">A featherweight live usage meter for Claude Code.</p>
-          <p>An always-on desktop meter showing how much of your rolling and weekly limits are left, parsed only from the local logs Claude Code already writes — zero API calls, zero cost. A top-of-screen pill plus a tray doughnut that drains green to red, and a get-out-of-the-way overlay that ghosts and goes click-through on approach. Tauri 2, not Electron — ~5 MB.</p>
-          <div class="chips"><span class="chip">Rust</span><span class="chip">Tauri 2</span><span class="chip">Win32</span><span class="chip">WebView2</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="R3" aria-hidden="true"><span>Project 08</span></div>
-          <div class="card-top"><span class="card-cat">Developer tool</span><span class="badge beta">Beta</span></div>
-          <h3>Reviewer 3000</h3>
-          <p class="tagline">Every Letterboxd, Goodreads &amp; Steam review, one fast site.</p>
-          <p>Pulls your scattered film, book and game reviews into a single, fast, dependency-free static site you configure once and deploy anywhere — three themes, RSS/JSON feeds, AI-ready export. The deployed site is plain HTML and vanilla ES modules; even the managed-hosting backend is built on zero-dependency Node built-ins.</p>
-          <div class="chips"><span class="chip">Node.js</span><span class="chip">Vanilla JS</span><span class="chip">Zero-dep</span><span class="chip">SQLite</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="DT" aria-hidden="true"><span>Project 09</span></div>
-          <div class="card-top"><span class="card-cat">Desktop · Dev tool</span><span class="badge beta">Beta</span></div>
-          <h3>DumpToTxt</h3>
-          <p class="tagline">Pack any folder into one AI-ready text file.</p>
-          <p>A native Windows utility that packs a folder into a single AI-friendly artifact — filtered tree plus file contents — straight from the Explorer right-click menu, with a true zero-install path. Repomix-grade packing (five output styles, a .gitignore-aware engine, token counting, a 14-rule secret scanner). C# / .NET 8 rewrite, 132/132 tests green.</p>
-          <div class="chips"><span class="chip">C#</span><span class="chip">.NET 8</span><span class="chip">WinForms</span><span class="chip">xUnit</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="MB" aria-hidden="true"><span>Project 10</span></div>
-          <div class="card-top"><span class="card-cat">Desktop · Systems</span><span class="badge beta">Beta</span></div>
-          <h3>MicBridge</h3>
-          <p class="tagline">Any PC's mic, as a real device on another PC.</p>
-          <p>Streams the microphone from one machine and makes it appear on another as a normal, selectable recording device for Discord, OBS and games — over your LAN, with auto-discovery so peers appear by name. Hand-rolled real-time audio: WASAPI capture, Opus, UDP transport with a jitter buffer and packet-loss concealment. Zero-install runtime.</p>
-          <div class="chips"><span class="chip">C++17</span><span class="chip">WASAPI</span><span class="chip">Opus</span><span class="chip">UDP</span></div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-visual" data-mark="PT" aria-hidden="true"><span>Project 11</span></div>
-          <div class="card-top"><span class="card-cat">Desktop · Media</span><span class="badge proto">Prototype</span></div>
-          <h3>ProTeaser Studio</h3>
-          <p class="tagline">Turn long videos into sharp teaser reels.</p>
-          <p>A local-first editor that turns long recordings into short highlight reels — scan a loudness waveform, mark and sequence segments, apply templates, and generate the exact FFmpeg export under a duration, size and resolution budget. One React core engineered for three runtimes (browser, Tauri desktop, Node) behind a clean adapter layer, with a pure, fully-tested domain engine.</p>
-          <div class="chips"><span class="chip">React</span><span class="chip">Tauri</span><span class="chip">Rust</span><span class="chip">FFmpeg</span></div>
         </article>
 
         <article class="card reveal">
@@ -172,7 +104,108 @@
         </article>
 
         <article class="card reveal">
-          <div class="card-visual" data-mark="PO" aria-hidden="true"><span>Project 13</span></div>
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/crazy-enhancer-youtube.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Browser extension</span><span class="badge live">Live</span></div>
+          <h3>Crazy Enhancer for YouTube</h3>
+          <p class="tagline">A sharp, no-bloat YouTube companion.</p>
+          <p>An MV3 extension with a tight set of power-user tools: playback speed that persists and overrides YouTube's reset-to-1×, one-click transcript copy, automatic normal-speed on music. Zero dependencies, zero tracking — live on the Firefox Add-ons store, with a Chrome port verified on real Chromium.</p>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">WebExtensions MV3</span><span class="chip">Firefox</span><span class="chip">Chrome</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/dorfkoenig.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Web app · Game</span><span class="badge dev">In dev</span></div>
+          <h3>Dorfkönig</h3>
+          <p class="tagline">A GeoGuessr-style game, one Swiss village at a time.</p>
+          <p>A hyper-local geo-game built from real photos of each place — including the footpaths only locals know. Drop pins on a swisstopo map, climb leaderboards that nest from village to all of Switzerland, and earn the verified-local crown. Server-side anti-cheat by design; five languages including Romansh.</p>
+          <div class="chips"><span class="chip">Next.js</span><span class="chip">React 19</span><span class="chip">Supabase</span><span class="chip">MapLibre</span><span class="chip">TypeScript</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/apollo-dual-screen.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Desktop · Systems</span><span class="badge dev">In dev</span></div>
+          <h3>Apollo Dual-Screen</h3>
+          <p class="tagline">Two remote desktops, one window, one seamless cursor.</p>
+          <p>Turns a single Moonlight client into a seamless multi-monitor remote workspace — two host displays streamed side by side with a cursor that crosses the seam like real hardware. A custom parent coordinator spawns two streaming sessions and composites them with Win32 SetParent, with zero edits to the protocol library.</p>
+          <div class="chips"><span class="chip">C++</span><span class="chip">Qt 6</span><span class="chip">Win32 API</span><span class="chip">FFmpeg</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/axiom-calculator.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Cross-platform app</span><span class="badge beta">Beta</span></div>
+          <h3>Axiom Calculator Platform</h3>
+          <p class="tagline">A faithful TI-30X Pro scientific calculator, everywhere.</p>
+          <p>An offline calculator platform whose flagship recreates a TI-30X Pro MultiView down to the MathPrint 2D entry — one shared engine running on web, installable PWA, Tauri desktop and native Android. A real tokenizer-to-parser-to-formatter engine pinned by 336 guidebook-derived golden tests. Zero network, zero dependencies.</p>
+          <div class="chips"><span class="chip">Vanilla JS</span><span class="chip">Tauri</span><span class="chip">PWA</span><span class="chip">Android</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/token-measurer.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Desktop · Dev tool</span><span class="badge beta">Beta</span></div>
+          <h3>Token Measurer</h3>
+          <p class="tagline">A featherweight live usage meter for Claude Code.</p>
+          <p>An always-on desktop meter showing how much of your rolling and weekly limits are left, parsed only from the local logs Claude Code already writes — zero API calls, zero cost. A top-of-screen pill plus a tray doughnut that drains green to red, and a get-out-of-the-way overlay that ghosts and goes click-through on approach. Tauri 2, not Electron — ~5 MB.</p>
+          <div class="chips"><span class="chip">Rust</span><span class="chip">Tauri 2</span><span class="chip">Win32</span><span class="chip">WebView2</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/reviewer-3000.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Developer tool</span><span class="badge beta">Beta</span></div>
+          <h3>Reviewer 3000</h3>
+          <p class="tagline">Every Letterboxd, Goodreads &amp; Steam review, one fast site.</p>
+          <p>Pulls your scattered film, book and game reviews into a single, fast, dependency-free static site you configure once and deploy anywhere — three themes, RSS/JSON feeds, AI-ready export. The deployed site is plain HTML and vanilla ES modules; even the managed-hosting backend is built on zero-dependency Node built-ins.</p>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">Vanilla JS</span><span class="chip">Zero-dep</span><span class="chip">SQLite</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/dump-to-txt.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Desktop · Dev tool</span><span class="badge beta">Beta</span></div>
+          <h3>DumpToTxt</h3>
+          <p class="tagline">Pack any folder into one AI-ready text file.</p>
+          <p>A native Windows utility that packs a folder into a single AI-friendly artifact — filtered tree plus file contents — straight from the Explorer right-click menu, with a true zero-install path. Repomix-grade packing (five output styles, a .gitignore-aware engine, token counting, a 14-rule secret scanner). C# / .NET 8 rewrite, 132/132 tests green.</p>
+          <div class="chips"><span class="chip">C#</span><span class="chip">.NET 8</span><span class="chip">WinForms</span><span class="chip">xUnit</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/micbridge.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Desktop · Systems</span><span class="badge beta">Beta</span></div>
+          <h3>MicBridge</h3>
+          <p class="tagline">Any PC's mic, as a real device on another PC.</p>
+          <p>Streams the microphone from one machine and makes it appear on another as a normal, selectable recording device for Discord, OBS and games — over your LAN, with auto-discovery so peers appear by name. Hand-rolled real-time audio: WASAPI capture, Opus, UDP transport with a jitter buffer and packet-loss concealment. Zero-install runtime.</p>
+          <div class="chips"><span class="chip">C++17</span><span class="chip">WASAPI</span><span class="chip">Opus</span><span class="chip">UDP</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/proteaser-studio.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Desktop · Media</span><span class="badge proto">Prototype</span></div>
+          <h3>ProTeaser Studio</h3>
+          <p class="tagline">Turn long videos into sharp teaser reels.</p>
+          <p>A local-first editor that turns long recordings into short highlight reels — scan a loudness waveform, mark and sequence segments, apply templates, and generate the exact FFmpeg export under a duration, size and resolution budget. One React core engineered for three runtimes (browser, Tauri desktop, Node) behind a clean adapter layer, with a pure, fully-tested domain engine.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Tauri</span><span class="chip">Rust</span><span class="chip">FFmpeg</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/portica.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
           <div class="card-top"><span class="card-cat">Web app</span><span class="badge dev">In dev</span></div>
           <h3>Portica</h3>
           <p class="tagline">Turn career material into a site you actually own.</p>
@@ -181,7 +214,9 @@
         </article>
 
         <article class="card reveal">
-          <div class="card-visual" data-mark="VP" aria-hidden="true"><span>Project 14</span></div>
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/custom-video-platform.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
           <div class="card-top"><span class="card-cat">Web platform · Media</span><span class="badge dev">In dev</span></div>
           <h3>Custom Video Platform</h3>
           <p class="tagline">A full-stack video player built from the ground up.</p>
@@ -190,12 +225,36 @@
         </article>
 
         <article class="card reveal">
-          <div class="card-visual" data-mark="CW" aria-hidden="true"><span>Project 15</span></div>
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/creator-workflow-extension.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
           <div class="card-top"><span class="card-cat">Browser extension · Creator tool</span><span class="badge beta">Beta</span></div>
           <h3>Creator Workflow Extension</h3>
           <p class="tagline">A private browser toolkit built from the ground up.</p>
           <p>We built an MV3 extension that masks audience identities locally and streamlines repetitive publishing workflows across supported platforms. Tools are opt-in, preview every change, require confirmation for state-changing actions, and keep profiles and logs in browser storage rather than on a developer server.</p>
           <div class="chips"><span class="chip">JavaScript</span><span class="chip">WebExtensions MV3</span><span class="chip">Chrome</span><span class="chip">Local-first</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/fuckingshareit.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Desktop · Systems</span><span class="badge proto">Prototype</span></div>
+          <h3>FuckingShareIT</h3>
+          <p class="tagline">Windows file sharing without the Windows maze.</p>
+          <p>A native guide for LAN sharing that absorbs SMB accounts, permissions, firewall rules and credential collisions into one visible, reversible flow. It can create a personalized join app for the next PC, discover nearby hosts, map drives and restore the Windows settings it changed — without hiding the security trade-offs.</p>
+          <div class="chips"><span class="chip">C#</span><span class="chip">.NET 4.8</span><span class="chip">WinForms</span><span class="chip">PowerShell</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-visual has-thumbnail" aria-hidden="true">
+            <img class="project-thumbnail" src="assets/projects/desktop-edge-arranger.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-top"><span class="card-cat">Windows utility</span><span class="badge beta">Beta</span></div>
+          <h3>Desktop Edge Arranger</h3>
+          <p class="tagline">A clear desktop center, arranged safely in one shot.</p>
+          <p>A one-shot PowerShell utility that classifies desktop icons and places them around the perimeter while keeping the center clear. It changes visual Explorer coordinates only — never the underlying files — and validates capacity, collisions and a restorable backup before applying a single move.</p>
+          <div class="chips"><span class="chip">PowerShell 5.1</span><span class="chip">Windows Shell</span><span class="chip">Explorer API</span><span class="chip">Safety-first</span></div>
         </article>
 
       </div>
@@ -221,7 +280,7 @@
           </div>
         </div>
         <div class="stats reveal">
-          <div class="stat"><div class="n">15</div><div class="l">Products built</div></div>
+          <div class="stat"><div class="n">18</div><div class="l">Products built</div></div>
           <div class="stat"><div class="n">0</div><div class="l">Trackers, ever</div></div>
           <div class="stat"><div class="n">100%</div><div class="l">Independent</div></div>
           <div class="stat"><div class="n">CH</div><div class="l">Based in Switzerland</div></div>
