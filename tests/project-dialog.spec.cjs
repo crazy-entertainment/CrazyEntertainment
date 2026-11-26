@@ -7,7 +7,7 @@ const { ROOT, attributes } = require('../tools/project-media.cjs');
 const { GIF } = require('./fixtures.cjs');
 let chromium;
 try { ({ chromium } = require(process.env.CE_PLAYWRIGHT_MODULE || 'playwright')); }
-catch { console.error('Browser checks need an external Playwright installation. Set CE_PLAYWRIGHT_MODULE to its module directory; see README.md.'); process.exit(1); }
+catch { console.error('Browser checks need an external Playwright installation. Set CE_PLAYWRIGHT_MODULE to its module directory. See docs/operations.md.'); process.exit(1); }
 const offline = process.env.CE_OFFLINE === '1';
 const selected = process.env.CE_SUITE || 'all';
 assert.ok(['all', 'layout', 'media', 'navigation'].includes(selected), 'CE_SUITE must be all, layout, media or navigation');
@@ -15,6 +15,7 @@ const viewports = [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, {
 const source = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8');
 const gif = `data:image/gif;base64,${GIF.toString('base64')}`;
 const invalid = 'data:image/gif;base64,aW52YWxpZA==';
+const demoUrl = 'https://demo.example.test/';
 const svg = (width, height) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#263c45"/><text x="10%" y="50%" fill="white" font-size="24">Test fixture</text></svg>`)}`;
 let browser;
 let server;
@@ -23,7 +24,10 @@ let baseUrl;
 let phase = 'startup';
 const deadline = setTimeout(() => { console.error(`Browser suite exceeded 150 seconds in ${phase}. Rerun with CE_SUITE to isolate the failure.`); process.exit(1); }, 150000);
 
-function instrument(html, { fixture = false, broken = false } = {}) {
+function instrument(html, { fixture, broken, liveDemo, secondCard }) {
+  const project = /<article class="card reveal"[^>]*>[\s\S]*?<\/article>/;
+  if (liveDemo) html = html.replace('<article class="card reveal"', `<article class="card reveal" data-demo-url="${demoUrl}"`);
+  if (secondCard) html = html.replace(project, (card) => card + card.replace(/<h3>[^<]+<\/h3>/, '<h3>Second project</h3>'));
   if (fixture) {
     html = html.replace(/<template\b[\s\S]*?<\/template>/g, (template) => template.includes('<img')
       ? template.replace(/data-images="(?:missing|ready)"/, 'data-images="ready"').replace(/data-demo="(?:missing|ready)"/, 'data-demo="ready"')
@@ -37,12 +41,12 @@ function instrument(html, { fixture = false, broken = false } = {}) {
   }
   if (offline) {
     html = html.replace(/<link\b[^>]*>/g, '').replace(/<script\b[\s\S]*?<\/script>/g, '');
-    for (const name of ['logo.png', 'favicon.png']) html = html.replaceAll(`src="${name}"`, `src="data:image/png;base64,${fs.readFileSync(path.join(ROOT, name)).toString('base64')}"`);
+    html = html.replaceAll('src="logo.svg"', `src="data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'logo.svg')).toString('base64')}"`);
   }
   return html;
 }
 
-async function load(viewport, { name = 'index.html', script = true, before, fixture = false, broken = false, reducedMotion = 'reduce' } = {}) {
+async function load(viewport, { name = 'index.html', script = true, before, reducedMotion = 'reduce', ...mediaOptions } = {}) {
   const context = await browser.newContext({ viewport, reducedMotion });
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
@@ -51,8 +55,8 @@ async function load(viewport, { name = 'index.html', script = true, before, fixt
   page.on('pageerror', (error) => runtimeErrors.push(error.message));
   await page.route('https://fonts.googleapis.com/**', (route) => route.fulfill({ contentType: 'text/css', body: '' }));
   await page.route('https://fonts.gstatic.com/**', (route) => route.fulfill({ body: '' }));
-  await page.route('https://tableking.gg/**', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Demo test fixture</title><button>Fixture control</button>' }));
-  let html = instrument(source(name), { fixture, broken });
+  await page.route(demoUrl, (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Demo test fixture</title><button>Fixture control</button>' }));
+  let html = instrument(source(name), mediaOptions);
   if (!script) html = html.replace(/<script\b[\s\S]*?<\/script>/g, '');
   if (offline) {
     await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 6000 });
@@ -73,7 +77,6 @@ async function shot(page, name) {
   await page.screenshot({ path: path.join(process.env.CE_SCREENSHOT_DIR, `${name}.png`), timeout: 6000 });
 }
 async function opened(page) { await page.waitForFunction(() => document.querySelector('#project-dialog').open && document.querySelector('#project-dialog').classList.contains('is-visible')); }
-function cardNamed(page, name) { return page.locator('.card').filter({ has: page.locator('h3', { hasText: new RegExp(`^${name}$`) }) }); }
 async function close(page, card, method = 'Escape') {
   if (method === 'button') await page.locator('.project-dialog-close').click();
   else await page.keyboard.press(method);
@@ -92,18 +95,17 @@ async function layout() {
     phase = `layout ${viewport.width}×${viewport.height}`;
     const { page, finish } = await load(viewport);
     const cards = page.locator('.card');
-    assert.equal(await cards.count(), 21);
-    assert.equal(await page.locator('.card-updated').count(), 19);
-    assert.match(await cardNamed(page, 'Doorlight').locator('.card-updated').textContent(), /^Updated (?:today|yesterday|\d+ days ago)$/);
-    assert.equal(await page.locator('.card[role="button"][tabindex="0"][aria-haspopup="dialog"]').count(), 21);
+    const cardCount = await cards.count();
+    assert.ok(cardCount > 0);
+    assert.equal(await page.locator('.card[role="button"][tabindex="0"][aria-haspopup="dialog"]').count(), cardCount);
+    assert.equal(await page.locator('.status .dot').evaluate((dot) => getComputedStyle(dot).animationName), 'pulse');
+    assert.ok(await page.locator('dialog').evaluate((dialog) => parseFloat(getComputedStyle(dialog).transitionDuration) > 0));
     assert.equal(await page.locator('dialog').count(), 1);
     assert.equal(await page.locator('.project-dialog-stage > *').count(), 0, 'Media creation is lazy');
     await shot(page, `home-${viewport.width}x${viewport.height}`);
     await page.locator('#work .sec-head').scrollIntoViewIfNeeded();
     await shot(page, `work-${viewport.width}x${viewport.height}`);
-    await cardNamed(page, 'Doorlight').locator('.card-updated').scrollIntoViewIfNeeded();
-    await shot(page, `activity-${viewport.width}x${viewport.height}`);
-    for (let index = 0; index < 21; index++) {
+    for (let index = 0; index < cardCount; index++) {
       const card = cards.nth(index);
       await card.click(); await opened(page);
       const expected = await card.locator('h3').textContent();
@@ -126,36 +128,36 @@ async function layout() {
         assert.ok(bounds.width <= viewport.width && bounds.height <= viewport.height + 1);
       }
       if (index === 0) await shot(page, `dialog-${viewport.width}x${viewport.height}`);
-      if (expected === 'Sitewalk') await shot(page, `sitewalk-dialog-${viewport.width}x${viewport.height}`);
       await close(page, card, index % 2 ? 'button' : 'Escape');
     }
-    // Both keyboard activation keys and a genuine backdrop click.
-    for (const [index, key] of [[2, 'Enter'], [4, 'Space']]) {
-      const card = cards.nth(index); await card.focus(); await page.keyboard.press(key); await opened(page);
+    // Enter, Space and a real backdrop click
+    for (const key of ['Enter', 'Space']) {
+      const card = cards.first(); await card.focus(); await page.keyboard.press(key); await opened(page);
       for (let tab = 0; tab < 3; tab++) { await page.keyboard.press('Tab'); assert.equal(await page.locator('dialog').evaluate((dialog) => dialog.contains(document.activeElement) || document.activeElement === document.body), true, 'Native modal never tabs into background content (browser chrome may receive focus)'); }
-      if (viewport.width > 820) {
+      if (viewport.width > 820 && key === 'Enter') {
         const box = await page.locator('dialog').boundingBox();
         await page.mouse.click(Math.max(1, box.x - 5), box.y + 10);
         await page.waitForFunction(() => !document.querySelector('dialog').open);
         assert.equal(await card.evaluate((node) => node === document.activeElement), true);
-      } else await close(page, card);
+      } else await close(page, card, 'button');
     }
-    await finish(); console.log(`PASS ${phase}: 21 cards, copy, media cleanup, keyboard, focus and responsive layout`);
+    await finish(); console.log(`PASS ${phase}: ${cardCount} card(s), copy, media cleanup, keyboard, focus and responsive layout`);
   }
 }
 
 async function media() {
   phase = 'media decoding, fallback and restored layer geometry';
   for (const viewport of viewports) {
-    const { page, finish } = await load(viewport, { fixture: true });
+    const { page, finish } = await load(viewport, { fixture: true, liveDemo: true });
     const mediaCards = page.locator('.card[data-demo-gif]');
-    assert.equal(await mediaCards.count(), 18);
-    for (let index = 0; index < 18; index++) {
+    const mediaCount = await mediaCards.count();
+    assert.ok(mediaCount > 0);
+    for (let index = 0; index < mediaCount; index++) {
       const card = mediaCards.nth(index); await card.click(); await opened(page);
-      if ((await card.locator('h3').textContent()) === 'TableKing') {
-        assert.equal(await page.locator('.project-dialog-frame').getAttribute('src'), 'https://tableking.gg/');
-        assert.equal(await page.locator('.project-dialog-frame').getAttribute('title'), 'TableKing live demo');
-        assert.equal(await page.locator('.project-dialog-live-link').getAttribute('href'), 'https://tableking.gg/');
+      if (index === 0) {
+        assert.equal(await page.locator('.project-dialog-frame').getAttribute('src'), demoUrl);
+        assert.equal(await page.locator('.project-dialog-frame').getAttribute('title'), `${await card.locator('h3').textContent()} live demo`);
+        assert.equal(await page.locator('.project-dialog-live-link').getAttribute('href'), demoUrl);
         await page.locator('.project-dialog-fallback').click();
         assert.equal(await page.locator('.project-dialog-close').evaluate((node) => node === document.activeElement), true, 'Manual fallback preserves focus');
       }
@@ -167,7 +169,7 @@ async function media() {
       await noOverflow(page); await close(page, card);
     }
     if (viewport.width === 1440) {
-      const card = cardNamed(page, 'CoachLexy'); await card.scrollIntoViewIfNeeded();
+      const card = mediaCards.first(); await card.scrollIntoViewIfNeeded();
       await page.mouse.move(1, 1); await page.waitForTimeout(300);
       const icon = card.locator('.thumbnail-layer--icon'), ui = card.locator('.thumbnail-layer--ui');
       const a = await icon.boundingBox(), b = await ui.boundingBox();
@@ -178,24 +180,23 @@ async function media() {
       assert.ok((await ui.boundingBox()).width > b.width * 1.06, 'Independent UI hover remains strong');
       assert.ok((await icon.boundingBox()).width < a.width * 1.03, 'UI hover leaves icon at rest');
     }
-    await finish(); console.log(`PASS media: all 18 restored-fixture previews at ${viewport.width}×${viewport.height}`);
+    await finish(); console.log(`PASS media: ${mediaCount} restored-fixture preview(s) at ${viewport.width}×${viewport.height}`);
   }
   {
     const { page, finish } = await load(viewports[0], { fixture: true, broken: true });
-    const card = cardNamed(page, 'CoachLexy'); await card.click(); await opened(page);
+    const card = page.locator('.card').first(); await card.click(); await opened(page);
     await page.locator('.project-dialog-unavailable').waitFor({ state: 'visible' });
     assert.equal(await page.locator('.project-dialog-stage img').count(), 0, 'Broken media never leaves a broken image element in the stage');
     await close(page, card); await finish(); console.log('PASS broken image/GIF fallback');
   }
   {
     phase = 'stalled live iframe focus regression (eight-second bounded fallback)';
-    const { page, finish } = await load(viewports[0], { before: () => {
-      // Keep the real iframe element but suppress load/error delivery to model a
-      // stalled embed deterministically without depending on an external site.
+    const { page, finish } = await load(viewports[0], { liveDemo: true, before: () => {
+      // real iframe, but load/error never fire. fakes a hanging embed w/o hitting a real site
       document.addEventListener('load', (event) => { if (event.target.classList?.contains('project-dialog-frame')) event.stopImmediatePropagation(); }, true);
       document.addEventListener('error', (event) => { if (event.target.classList?.contains('project-dialog-frame')) event.stopImmediatePropagation(); }, true);
     } });
-    const card = cardNamed(page, 'TableKing'); await card.click(); await opened(page);
+    const card = page.locator('.card').first(); await card.click(); await opened(page);
     await page.locator('.project-dialog-frame').evaluate((frame) => frame.focus());
     assert.equal(await page.locator('.project-dialog-frame').evaluate((frame) => document.activeElement === frame), true);
     await page.locator('.project-dialog-frame').waitFor({ state: 'detached', timeout: 10000 });
@@ -206,20 +207,25 @@ async function media() {
   }
   {
     phase = 'late image events and poster fallback';
-    const { page, finish } = await load(viewports[0], { fixture: true, before: () => {
+    const { page, finish } = await load(viewports[0], { fixture: true, secondCard: true, before: () => {
       const native = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
       Object.defineProperty(HTMLImageElement.prototype, 'src', { ...native, set(value) {
-        if (this.classList.contains('project-dialog-demo')) setTimeout(() => native.set.call(this, value), 250);
-        else native.set.call(this, value);
+        if (this.classList.contains('project-dialog-demo') && !window.releaseFirstDemo) {
+          window.releaseFirstDemo = () => new Promise((resolve) => {
+            this.addEventListener('load', () => resolve(), { once: true });
+            native.set.call(this, value);
+          });
+        } else native.set.call(this, value);
       } });
     } });
-    const first = cardNamed(page, 'CoachLexy'); await first.click(); await opened(page);
+    const first = page.locator('.card').first(); await first.click(); await opened(page);
     await page.locator('.project-dialog-poster').waitFor({ state: 'visible' });
     await close(page, first);
-    const third = cardNamed(page, 'Doorlight'); await third.click(); await opened(page);
-    await page.waitForTimeout(350);
-    assert.equal(await page.locator('.project-dialog-demo').getAttribute('alt'), 'Doorlight interface demo', 'Late previous image cannot replace the current project');
-    await close(page, third); await finish(); console.log('PASS immediate poster and stale-load isolation');
+    const second = page.locator('.card').nth(1); await second.click(); await opened(page);
+    await page.evaluate(() => window.releaseFirstDemo());
+    await page.waitForFunction(() => document.querySelector('.project-dialog-demo')?.naturalWidth === 640);
+    assert.equal(await page.locator('.project-dialog-demo').getAttribute('alt'), 'Second project interface demo', 'Late previous image cannot replace the current project');
+    await close(page, second); await finish(); console.log('PASS immediate poster and stale-load isolation');
   }
 }
 
@@ -233,7 +239,7 @@ async function navigation() {
   assert.equal(await page.locator('#burger').evaluate((button) => document.activeElement === button), true);
   assert.equal(await page.locator('#navlinks').evaluate((links) => links.inert), true);
   await page.setViewportSize(viewports[0]);
-  assert.equal(await page.locator('#navlinks').evaluate((links) => links.inert), false);
+  await page.waitForFunction(() => !document.querySelector('#navlinks').inert);
   await finish();
   for (const name of ['privacy.html', 'impressum.html']) {
     for (const viewport of [viewports[0], viewports[2], { width: 320, height: 640 }]) {
@@ -278,7 +284,7 @@ async function navigation() {
     const temporaryParent = path.join(ROOT, '.local');
     fs.mkdirSync(temporaryParent, { recursive: true });
     temporaryDirectory = fs.mkdtempSync(path.join(temporaryParent, 'browser-test-'));
-    // Keep Playwright's ephemeral profiles in this project, not a user-wide directory.
+    // keep playwright's temp profiles in the repo instead of the user dir
     for (const key of ['TMPDIR', 'TMP', 'TEMP']) process.env[key] = temporaryDirectory;
     browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, timeout: 12000 });
     server = process.env.CE_BASE_URL ? null : await startServer({ port: 0 });

@@ -3,8 +3,8 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
-const PAGES = new Set(['index.html', 'privacy.html', 'impressum.html', 'style.css', 'main.js', 'logo.png', 'favicon.png', 'CNAME', '.nojekyll']);
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif' };
+const PAGES = new Set(['index.html', 'privacy.html', 'impressum.html', 'style.css', 'main.js', 'logo.svg', 'favicon.png', 'CNAME', '.nojekyll']);
 
 async function startServer({ root = ROOT, port = 8080, mount = '/' } = {}) {
   if (!/^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(mount)) throw new Error('Mount must start and end with / and contain simple path segments');
@@ -14,7 +14,7 @@ async function startServer({ root = ROOT, port = 8080, mount = '/' } = {}) {
       const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
       if (!pathname.startsWith(mount)) { response.writeHead(404).end(); return; }
       const relative = pathname.slice(mount.length) || 'index.html';
-      if (!PAGES.has(relative) && !/^assets\/projects\/[a-z0-9-]+\/(background|icon|ui)\.webp$|^assets\/projects\/[a-z0-9-]+\/demo\.gif$/.test(relative)) {
+      if (!PAGES.has(relative) && !/^assets\/projects\/[a-z0-9-]+\/(background\.webp|icon\.webp|ui\.webp|demo\.gif)$/.test(relative)) {
         response.writeHead(404).end(); return;
       }
       const bytes = await fs.readFile(path.join(root, relative));

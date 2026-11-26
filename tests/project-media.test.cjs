@@ -17,7 +17,7 @@ function fixture(callback) {
   finally { fs.rmSync(directory, { recursive: true, force: true }); if (!fs.readdirSync(parent).length) fs.rmdirSync(parent); }
 }
 
-test('missing originals are explicit; require-all fails and sync is idempotent', () => {
+test('missing originals: require-all fails, sync can run twice', () => {
   fixture((root) => {
     assert.equal(verify(html, root)[0].imageState, 'missing');
     assert.throws(() => verify(html, root, true), /missing/);
@@ -25,7 +25,7 @@ test('missing originals are explicit; require-all fails and sync is idempotent',
   });
 });
 
-test('a new card can honestly declare no reviewed media', () => {
+test('new card without media', () => {
   const withoutMedia = '<article class="card"><h3>New project</h3><template class="project-media" data-images="missing" data-demo="missing"></template></article>';
   const [card] = verify(withoutMedia);
   assert.equal(card.imageState, 'missing');
@@ -34,7 +34,7 @@ test('a new card can honestly declare no reviewed media', () => {
   assert.throws(() => verify(withoutMedia, ROOT, true), /missing/);
 });
 
-test('partial layers remain inert; complete layers and demos enable independently', () => {
+test('partial layers remain inert, complete layers and demos enable independently', () => {
   fixture((root, assets) => {
     fs.writeFileSync(path.join(assets, 'icon.webp'), WEBP);
     assert.equal(synchronize(html, root), html);
@@ -53,7 +53,7 @@ test('partial layers remain inert; complete layers and demos enable independentl
   });
 });
 
-test('corrupt, mismatched and escaping media are rejected rather than silently enabled', () => {
+test('rejects corrupt, mismatched and out-of-folder media', () => {
   assert.deepEqual(webpDimensions(WEBP), [1, 1]);
   assert.throws(() => webpDimensions(Buffer.from('not a WebP')), /Invalid/);
   assert.throws(() => webpDimensions(WEBP.subarray(0, 20)), /Truncated/);

@@ -25,8 +25,7 @@ function localPath(root, relative) {
   return path.join(root, relative);
 }
 
-// Header/structure checks only; provenance, visual quality and full decoding
-// still need review in a browser after restoring authentic source media.
+// only checks headers and structure. still look at restored media in a browser
 function webpDimensions(bytes) {
   assert.ok(bytes.length >= 20 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP', 'Invalid WebP header');
   assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, 'Truncated WebP container');
@@ -125,7 +124,7 @@ if (require.main === module) {
       html = updated;
     }
     const media = verify(html, ROOT, args.includes('--require-all'));
-    console.log(`${media.length} media declarations verified: ${media.filter((m) => m.imageState === 'ready').length} thumbnails and ${media.filter((m) => m.demoState === 'ready').length} GIFs available; remaining cards use explicit fallbacks.`);
+    console.log(`${media.length} media declarations verified: ${media.filter((m) => m.imageState === 'ready').length} thumbnails and ${media.filter((m) => m.demoState === 'ready').length} GIFs available, remaining cards use explicit fallbacks.`);
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
 module.exports = { ROOT, attributes, readCards, localPath, webpDimensions, inspectMedia, synchronize, verify };

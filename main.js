@@ -1,4 +1,3 @@
-// Crazy Entertainment — dependency-free, progressively enhanced interactions.
 (() => {
   "use strict";
   const nav = document.getElementById("nav");
@@ -17,7 +16,7 @@
       links.classList.toggle("open", open);
       burger.classList.toggle("open", open);
       burger.setAttribute("aria-expanded", String(open));
-      // A translated-offscreen menu must not keep invisible keyboard targets.
+      // closed menu is only moved offscreen, Tab would still land in it
       links.inert = mobile.matches && !open;
       if (restoreFocus) burger.focus();
     };
@@ -47,7 +46,6 @@
     const time = card.querySelector(".card-updated");
     if (time) showActivity(time);
   });
-  // Restored source media is opt-in; missing templates never trigger requests.
   cards.forEach((card) => {
     const template = card.querySelector(".project-media");
     if (template?.dataset.images !== "ready") return;
@@ -87,8 +85,7 @@
       return notice;
     };
 
-    // Each media session owns its timers and events. Late loads after close or
-    // a fallback cannot overwrite a subsequently selected project's stage.
+    // new timers/listeners every time the stage changes (else a slow load from the last project can land here)
     const beginMedia = () => {
       disposeMedia();
       const controller = new AbortController();
@@ -157,7 +154,7 @@
       const frame = document.createElement("iframe");
       frame.className = "project-dialog-frame";
       frame.title = `${projectTitle} live demo`;
-      frame.loading = "eager"; // Already explicitly activated by the visitor.
+      frame.loading = "eager"; // they clicked for it, no point lazy loading
       frame.referrerPolicy = "strict-origin-when-cross-origin";
       frame.allowFullscreen = true;
       const notice = message(true);
@@ -173,8 +170,7 @@
         stage.querySelector(".project-dialog-poster")?.remove();
       }, { once: true, signal: media.signal });
       frame.addEventListener("error", usePreview, { once: true, signal: media.signal });
-      // Cross-origin framing failures are not reliably observable. The visitor
-      // can always choose the local preview or open the full demo separately.
+      // there's no reliable way to tell if a cross-origin frame got blocked, hence the button
       fallbackButton.onclick = usePreview;
       const template = card.querySelector(".project-media");
       if (template.dataset.images === "ready") {
@@ -230,8 +226,7 @@
       if (!dialog.open || dialog.classList.contains("is-closing")) return;
       dialog.classList.remove("is-visible");
       dialog.classList.add("is-closing");
-      const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
-      closeTimer = setTimeout(() => dialog.close(), delay);
+      closeTimer = setTimeout(() => dialog.close(), 180);
     };
     cards.forEach((card) => {
       card.tabIndex = 0;
@@ -257,8 +252,8 @@
     });
   }
 
-  // Content remains visible with scripting disabled or unsupported observers.
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // reveal-pending is only added here, so without JS everything just shows
+  if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) { entry.target.classList.remove("reveal-pending"); observer.unobserve(entry.target); }
