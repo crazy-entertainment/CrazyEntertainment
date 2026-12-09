@@ -1,12 +1,11 @@
 # Crazy Entertainment website
 
-The static studio website for Crazy Entertainment. Preview it with Node 22 or later.
+Static site for the Swiss studio Crazy Entertainment and its software label Crazy Software, served by GitHub Pages at https://crazyentertainment.ch. Plain HTML, CSS and one `main.js`: no framework, build step or dependencies.
 
 ```sh
-node tools/serve.cjs
+node tools/serve.cjs    # preview at http://localhost:8080 (Node 22+)
 ```
 
-Open http://localhost:8080. The site needs no dependency install or build.
-
-- [Architecture](docs/architecture.md) covers pages, project cards and media.
-- [Operations](docs/operations.md) covers verification, publishing and recovery.
+- [Architecture](docs/architecture.md): pages, project cards, contact form, file map.
+- [Operations](docs/operations.md): tests, project media, hosting, DNS, mail, deploy checks, recovery.
+- [Contact Worker](tools/contact-worker/README.md): the Cloudflare Worker behind the contact form.

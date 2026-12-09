@@ -1,29 +1,43 @@
 # Contact form Worker
 
-Receives the contact form from `index.html`, checks Cloudflare Turnstile, and emails the message through Resend. The "Games" topic goes to `TO_GAMES`, "Software" to `TO_SOFTWARE`. Nothing is stored. The visitor's address becomes the reply-to.
+`worker.mjs` receives the contact form from `index.html`, checks the Cloudflare Turnstile token and emails the message through Resend. Nothing is stored.
 
-## One-time setup
+- Accepts `POST` only from the origins in `ALLOWED_ORIGINS`; `OPTIONS` answers CORS preflight. Bodies over about 12 KB are rejected.
+- A filled hidden `website` field is a bot: the Worker answers success and sends nothing.
+- The topic picks the recipient: `games` → `TO_GAMES`, `software` → `TO_SOFTWARE`. The subject starts with `[Games]` or `[Software]`.
+- The visitor's address is the reply-to. Newlines are stripped from the name.
 
-1. **Turnstile.** In the Cloudflare dashboard open Turnstile, add a widget for `crazyentertainment.ch` and `www.crazyentertainment.ch`. Put the **site key** into `data-sitekey` on `#contact-form` in `index.html`. Keep the **secret key** for step 4.
-2. **Resend.** Create a Resend account, add and verify the domain `crazyentertainment.ch` (it gives you SPF and DKIM DNS records), and create an API key. Keep the existing mail records for the inboxes.
-3. **Mailboxes.** Both topics currently go to `contact@crazyentertainment.ch` (Migadu). `crazysoftware.ch` has no mailbox; to split the inboxes later, create `contact@crazysoftware.ch` (for example with Cloudflare Email Routing on that zone) and change `TO_SOFTWARE` in `wrangler.toml`.
-4. **Deploy.** From this folder:
+## Current deployment
 
-   ```powershell
-   npx wrangler login
-   npx wrangler secret put RESEND_API_KEY
-   npx wrangler secret put TURNSTILE_SECRET
-   npx wrangler deploy
-   ```
+| Item | Value |
+| --- | --- |
+| Worker | `crazy-contact` on the Cloudflare account `admin@crazyentertainment.ch` |
+| Endpoint | `https://crazy-contact.crazyentertainment.workers.dev/` (the form's `data-endpoint`) |
+| Turnstile | Widget "crazyentertainment.ch contact form", Managed mode, apex and `www`. Its public site key is the form's `data-sitekey`. |
+| Sender | `forms@crazyentertainment.ch` through Resend (EU region, domain verified) |
+| Recipients | Both topics go to `contact@crazyentertainment.ch` (a Migadu alias to `admin@`). `crazysoftware.ch` has no mailbox. |
+| Secrets | `RESEND_API_KEY` (Resend key with sending access for the domain) and `TURNSTILE_SECRET`. They are stored in Cloudflare only. |
 
-5. **Endpoint.** The Worker is served at `https://crazy-contact.crazyentertainment.workers.dev/`, which is the form's `data-endpoint`. `crazyentertainment.ch` DNS is hosted at GoDaddy, not Cloudflare, so the `contact.crazyentertainment.ch` custom-domain route stays commented out. If the zone ever moves to this Cloudflare account, uncomment `routes` and update `data-endpoint`.
-6. **Privacy.** Update `privacy.html` before publishing: the site now handles names, email addresses and messages, using Cloudflare (Worker, Turnstile) and Resend as processors.
+`crazyentertainment.ch` DNS is at GoDaddy, so the `contact.crazyentertainment.ch` custom-domain route in `wrangler.toml` stays commented out. If the zone ever moves to this Cloudflare account, uncomment it and update `data-endpoint`.
 
-## Behaviour
+## Change and deploy
 
-- Only POST from the allowed origins is accepted; messages over about 12 KB are rejected.
-- A filled hidden `website` field is treated as a bot and silently dropped.
-- Without a valid Turnstile token nothing is sent.
-- The form shows a fallback `mailto:` link if the Worker is unreachable.
+Settings that aren't secret live in `wrangler.toml`. Deploy from this folder:
 
-Tests: `node --test tests/contact-worker.test.cjs` (uses mocked fetch, no network).
+```sh
+npx wrangler login     # optionally: --scopes account:read user:read workers:write workers_scripts:write
+npx wrangler deploy
+```
+
+Deploying keeps the secrets. To set or rotate one, use the dashboard (Workers → `crazy-contact` → Settings → Variables and secrets, type Secret), or `npx wrangler secret put <NAME>` in an interactive terminal. Never put a secret in the repository.
+
+## Test
+
+`node --test tests/contact-worker.test.cjs` uses a mocked `fetch` and no network. Against the live Worker:
+
+```sh
+curl -i -X OPTIONS https://crazy-contact.crazyentertainment.workers.dev/ -H "Origin: https://crazyentertainment.ch"   # 204 + Access-Control-Allow-Origin
+curl -i -X POST https://crazy-contact.crazyentertainment.workers.dev/ -H "Origin: https://evil.example" -H "Content-Type: application/json" -d "{}"   # 403
+```
+
+End to end: send one Games and one Software message from the live site and confirm both arrive with the sender as reply-to. Resend's Emails log shows each delivery or bounce. Read the bounce's SMTP response: its summary text can be misleading.
