@@ -85,7 +85,7 @@ test('media states match actual files and preserve original layered geometry', (
       assert.equal(image.loading, index < 2 ? undefined : 'lazy');
     }
     const background = card.images.find((image) => image.src.endsWith('/background.webp'));
-    assert.deepEqual([background.width, background.height], ['1200', '675']);
+    assert.deepEqual([background.width, background.height], ['2000', '1125']);
   }
 });
 
@@ -139,7 +139,7 @@ test('HTTP pages/assets and relative references work at root and repository subp
   for (const mount of ['/', '/CrazyEntertainment/']) {
     const server = await startServer({ port: 0, mount });
     try {
-      const files = new Set(['', ...pages, 'style.css', 'main.js', 'logo.svg', 'favicon.png', 'CNAME', '.nojekyll']);
+      const files = new Set(['', ...pages, 'style.css', 'main.js', 'logo.svg', 'logo-cs.svg', 'favicon.png', 'CNAME', '.nojekyll']);
       for (const [name, html] of Object.entries(source)) {
         for (const value of references(html)) { const ref = localReference(value, name); if (ref) files.add(ref.filename); }
       }

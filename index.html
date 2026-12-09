@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crazy Entertainment | Swiss creative studio</title>
+  <title>Crazy Entertainment · Crazy Software | Swiss creative studio</title>
   <meta name="description" content="Crazy Entertainment is a small independent studio in Switzerland. We make desktop and mobile apps, games, tools for creators and developers, and creative productions, from the first idea to launch." />
   <meta name="author" content="Crazy Entertainment" />
-  <meta property="og:title" content="Crazy Entertainment | Swiss creative studio" />
+  <meta property="og:title" content="Crazy Entertainment · Crazy Software | Swiss creative studio" />
   <meta property="og:description" content="Crazy Entertainment is a small independent studio in Switzerland. We make desktop and mobile apps, games, tools for creators and developers, and creative productions, from the first idea to launch." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#08080a" />
@@ -25,8 +25,9 @@
       <div class="brands">
         <a href="#top" class="brand" aria-label="Crazy Entertainment home">
           <img class="mk" src="logo.svg" width="826" height="457" alt="" />
-          Crazy&nbsp;Entertainment
+          <span class="brand-name">Crazy&nbsp;Entertainment</span>
         </a>
+        <span class="brand brand--sub"><img class="mk" src="logo-cs.svg" width="871" height="457" alt="" /><span class="brand-name">Crazy&nbsp;Software</span></span>
       </div>
       <button class="nav-burger" id="burger" type="button" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="nav-links" id="navlinks">
@@ -62,7 +63,7 @@
             <span class="preview-unavailable">Preview unavailable</span>
             <template class="project-media" data-images="ready" data-demo="missing">
               <div class="project-thumbnail" style="--icon-x:8%;--icon-y:28%;--icon-w:22%;--ui-x:42%;--ui-y:12%;--ui-w:50%">
-              <img class="thumbnail-layer thumbnail-layer--background" src="assets/projects/project-1/background.webp" alt="" width="1200" height="675" decoding="async" />
+              <img class="thumbnail-layer thumbnail-layer--background" src="assets/projects/project-1/background.webp" alt="" width="2000" height="1125" decoding="async" />
               <img class="thumbnail-layer thumbnail-layer--icon" src="assets/projects/project-1/icon.webp" alt="" width="33" height="42" decoding="async" />
               <img class="thumbnail-layer thumbnail-layer--ui" src="assets/projects/project-1/ui.webp" alt="" width="134" height="127" decoding="async" />
             </div>
@@ -105,7 +106,25 @@
       <span class="eyebrow reveal" style="justify-content:center">Contact</span>
       <h2 class="reveal" style="margin-top:18px">Let's talk.</h2>
       <p class="sub reveal">Got a project or a product idea? Send us a few lines about it.</p>
-      <a href="mailto:contact@crazyentertainment.ch" class="mail reveal">contact@crazyentertainment.ch</a>
+      <form class="contact-form reveal" id="contact-form" novalidate data-endpoint="https://contact.crazyentertainment.ch/" data-sitekey="">
+        <fieldset class="topic">
+          <legend>What's it about?</legend>
+          <label class="pill"><input type="radio" name="topic" value="games" checked /><span>Games &amp; entertainment</span></label>
+          <label class="pill"><input type="radio" name="topic" value="software" /><span>Software &amp; apps</span></label>
+        </fieldset>
+        <div class="field-row">
+          <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" maxlength="120" required /></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="200" required /></label>
+        </div>
+        <label class="field"><span>Message</span><textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="form-captcha"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send message <span class="arr" aria-hidden="true">&rarr;</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="mail-alt reveal">Prefer email? <a href="mailto:contact@crazyentertainment.ch">contact@crazyentertainment.ch</a></p>
     </section>
 
     </main>

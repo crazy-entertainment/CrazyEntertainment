@@ -252,6 +252,86 @@
     });
   }
 
+  // Contact form: posts JSON to the Cloudflare Worker in tools/contact-worker.
+  // data-endpoint is the Worker URL, data-sitekey the public Cloudflare Turnstile key.
+  const form = document.getElementById("contact-form");
+  if (form) {
+    const status = form.querySelector(".form-status");
+    const button = form.querySelector("button[type=submit]");
+    const captchaSlot = form.querySelector(".form-captcha");
+    const fallback = "contact@crazyentertainment.ch";
+    let token = "";
+    let captchaLoaded = false;
+
+    const say = (message, isError = false) => {
+      status.textContent = message;
+      status.classList.toggle("error", isError);
+    };
+    const sayFailure = (message) => {
+      status.classList.add("error");
+      status.textContent = `${message} You can also email `;
+      const link = document.createElement("a");
+      link.href = `mailto:${fallback}`;
+      link.textContent = fallback;
+      status.append(link, ".");
+    };
+
+    // Turnstile is only fetched once someone starts typing
+    const loadCaptcha = () => {
+      const sitekey = form.dataset.sitekey;
+      if (captchaLoaded || !sitekey) return;
+      captchaLoaded = true;
+      window.onTurnstileReady = () => {
+        window.turnstile.render(captchaSlot, {
+          sitekey,
+          theme: "dark",
+          callback: (value) => { token = value; },
+          "expired-callback": () => { token = ""; },
+          "error-callback": () => { token = ""; }
+        });
+      };
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileReady";
+      script.async = true;
+      document.head.append(script);
+    };
+    form.addEventListener("focusin", loadCaptcha, { once: true });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const problems = [];
+      form.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
+      if (!data.name.trim()) problems.push("name");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) problems.push("email");
+      if (data.message.trim().length < 10) problems.push("message");
+      if (problems.length) {
+        problems.forEach((name) => form.elements[name].setAttribute("aria-invalid", "true"));
+        form.elements[problems[0]].focus();
+        say("Please fill in your name, a valid email and a short message.", true);
+        return;
+      }
+      if (form.dataset.sitekey && !token) { say("Please wait for the spam check to finish, then try again.", true); loadCaptcha(); return; }
+
+      button.disabled = true;
+      say("Sending…");
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, token })
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.classList.add("sent");
+        say("Thanks, your message is on its way. We'll reply by email.");
+      } catch {
+        button.disabled = false;
+        if (window.turnstile && captchaLoaded) { token = ""; window.turnstile.reset(); }
+        sayFailure("Couldn't send your message right now.");
+      }
+    });
+  }
+
   // reveal-pending is only added here, so without JS everything just shows
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {

@@ -18,7 +18,7 @@ The preview listens on loopback and defaults to port 8080. Set `PORT` to choose 
 
 Add only owner-approved finished projects. Edit the card in `index.html` and copy approved media into its declared `assets/projects/<slug>/` paths. Use authentic, demo-safe captures. Keep private product identities, data and branding out of public captures.
 
-- Use the declared WebP sizes and positions for `background.webp`, `icon.webp` and `ui.webp`. Backgrounds are opaque 1200 × 675 and the two foreground layers use tight transparent crops.
+- Use the declared WebP sizes and positions for `background.webp`, `icon.webp` and `ui.webp`. Backgrounds are opaque 2000 × 1125 and the two foreground layers use tight transparent crops.
 - A local `demo.gif` is optional. A supplied demo is 640 × 360 and up to 3 MiB.
 - Run `node tools/project-media.cjs --sync` after changing files to update the HTML availability flags. Run the browser suite to check actual rendering. `--require-all` checks that every card has all media when a release calls for complete previews.
 
@@ -35,3 +35,7 @@ GitHub Pages currently uses `crazy-entertainment/CrazyEntertainment`, `main`, an
 After an approved deployment, check the primary HTTPS homepage and both legal pages, the primary `www` and Pages redirects, and both secondary domain redirects with a query string. Check the deployed commit and inspect the actual site on desktop and mobile.
 
 The pre-cleanup Git bundle preserves the deployed source and previous portfolio media. A separate local archive preserves retired drafts and original brand assets. Both are kept in the project recovery folder outside the checkout. Confirm the bundle refs with `git bundle list-heads` and recover the required revision or files from the bundle before changing the live site. Verify recovery against the same Pages and endpoint checks.
+
+## Contact form
+
+The form in `index.html` posts JSON to a Cloudflare Worker (`tools/contact-worker`, see its README for setup and deploy). The Worker verifies Cloudflare Turnstile and emails the message through Resend, routing the Games topic to `TO_GAMES` and Software to `TO_SOFTWARE`. Secrets live in Cloudflare only. Set `data-endpoint` and `data-sitekey` on `#contact-form`. Update `privacy.html` before publishing, because the form collects names, email addresses and messages. If the Worker is down, the form shows a `mailto:` fallback. Test with `node --test tests/contact-worker.test.cjs`.
