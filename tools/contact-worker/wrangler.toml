@@ -1,12 +1,16 @@
 name = "crazy-contact"
 main = "worker.mjs"
 compatibility_date = "2026-11-01"
+# Served at https://crazy-contact.crazyentertainment.workers.dev/ (the form's data-endpoint).
+workers_dev = true
 
 # Public settings. Secrets (RESEND_API_KEY, TURNSTILE_SECRET) are set with `wrangler secret put`.
+# crazysoftware.ch has no mailbox yet, so both topics go to the same inbox for now;
+# the subject line still says [Games] or [Software].
 [vars]
 FROM = "Crazy Entertainment <forms@crazyentertainment.ch>"
 TO_GAMES = "contact@crazyentertainment.ch"
-TO_SOFTWARE = "contact@crazysoftware.ch"
+TO_SOFTWARE = "contact@crazyentertainment.ch"
 ALLOWED_ORIGINS = "https://crazyentertainment.ch,https://www.crazyentertainment.ch"
 
 # Uncomment once crazyentertainment.ch is on Cloudflare, then deploy again.
